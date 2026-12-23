@@ -267,6 +267,7 @@
             <button type="button" data-nav="home" class="nav-tab side-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer"></button>
             <button type="button" data-nav="study" class="nav-tab side-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer"></button>
             <button type="button" data-nav="quiz" class="nav-tab side-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer"></button>
+            <button type="button" data-nav="essay" class="nav-tab side-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer"></button>
             <button type="button" data-nav="slides" class="nav-tab side-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer"></button>
             <button type="button" data-nav="glossary" class="nav-tab side-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer"></button>
           </nav>
@@ -338,10 +339,11 @@
 
     <!-- Mobile / Tablet Floating Bottom Dock (< lg) -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 dock-safe pointer-events-none" aria-label="Mobile navigation">
-      <div class="surface max-w-lg mx-auto rounded-2xl p-1 grid grid-cols-5 gap-0.5 border border-teal-400/20 pointer-events-auto shadow-2xl">
+      <div class="surface max-w-xl mx-auto rounded-2xl p-1 grid grid-cols-6 gap-0.5 border border-teal-400/20 pointer-events-auto shadow-2xl">
         <button type="button" data-nav="home" class="nav-tab dock-nav flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[9px] sm:text-[10px] font-bold transition cursor-pointer min-h-[48px]"></button>
         <button type="button" data-nav="study" class="nav-tab dock-nav flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[9px] sm:text-[10px] font-bold transition cursor-pointer min-h-[48px]"></button>
         <button type="button" data-nav="quiz" class="nav-tab dock-nav flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[9px] sm:text-[10px] font-bold transition cursor-pointer min-h-[48px]"></button>
+        <button type="button" data-nav="essay" class="nav-tab dock-nav flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[9px] sm:text-[10px] font-bold transition cursor-pointer min-h-[48px]"></button>
         <button type="button" data-nav="slides" class="nav-tab dock-nav flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[9px] sm:text-[10px] font-bold transition cursor-pointer min-h-[48px]"></button>
         <button type="button" data-nav="glossary" class="nav-tab dock-nav flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[9px] sm:text-[10px] font-bold transition cursor-pointer min-h-[48px]"></button>
       </div>
@@ -725,7 +727,7 @@
             bullets: [
               { ar: "الدهون غير ذائبة في الماء ← <b>الاستحلاب (Emulsification)</b> يزيد مساحة السطح لتعمل الإنزيمات بكفاءة.", en: "Fats are insoluble in water → <b>emulsification</b> increases surface area for enzymes." },
               { ar: "الفم: <b>Lingual lipase</b> | المعدة: الخلط + <b>Gastric lipase</b> | الأمعاء الدقيقة: أملاح الصفراء (استحلاب) + <b>Pancreatic lipase</b>.", en: "Mouth: lingual lipase | Stomach: mixing + gastric lipase | Small intestine: bile salts + pancreatic lipase." },
-              { ar: "النواتج الكارهة للماء تُغلَّف داخل <b>Micelles</b>، أما <b>الجلسرول (Glycerol)</b> فمحب للماء <b>ولا</b> يدخل الميسيلات.", en: "Hydrophobic products enclosed in <b>micelles</b>; <b>glycerol</b> is hydrophilic and <b>NOT</b> in micelles." }
+              { ar: "النواتج الكارهة للماء تُغلَّف داخل <b>Micelles</b>، أما <b>الجلسرول (Glycerol)</b> فمحب للماء <b>ولا</b> يدخل الميسيلات.", en: "Hydrophobic products enclosed in <b>micelles</b>; <b>glycerol</b> is hydrophilic and <b>NOT</b> in micelles." }
             ]
           },
           {
@@ -923,7 +925,7 @@
       },
       {
         id: "7-7", lec: 7,
-        qAr: "أي من الإنزيمات التالية سُمِّي من قِبل مكتشفيه لوظيفة عامة وليس بإضافة اللاحقة -ase؟",
+        qAr: "أي من الإنزيمات التالية سُمِّي من قِبل مكتشفيه لوظيفة عامة وليس بإضافة اللاحقة -ase؟",
         qEn: "Which enzymes were named by their discoverers for a broad function (not ending in -ase)?",
         opts: [
           { ar: "Urease و DNA polymerase", en: "Urease & DNA polymerase" },
@@ -1828,6 +1830,457 @@
     ];
     let currentDuaIdx = 0;
 
+
+    // =========================================================================
+    // ESSAY QUESTIONS BANK (24 Grounded Questions — 3 per Lecture, L7–L14)
+    // =========================================================================
+    const ESSAYS = [
+      {
+            "id": "E7-1",
+            "lec": 7,
+            "slide": "L7_S2",
+            "qAr": "عرّف الإنزيمات (Enzymes).",
+            "qEn": "Define enzymes.",
+            "aAr": "الإنزيمات هي بروتينات تعمل كمحفزات بيولوجية تسرّع التفاعلات الكيميائية في الجسم دون أن تُستهلك.",
+            "aEn": "Enzymes are proteins (except a few catalytic RNAs) that act as biological catalysts to speed up chemical reactions.",
+            "keys": [
+                  {
+                        "ar": "بروتينات محفّزة بيولوجياً",
+                        "en": "Biological catalyst proteins"
+                  },
+                  {
+                        "ar": "تسرّع التفاعل (10⁵–10¹⁷ مرة)",
+                        "en": "Speed up reactions 10⁵–10¹⁷ times"
+                  }
+            ]
+      },
+      {
+            "id": "E7-2",
+            "lec": 7,
+            "slide": "L7_S3",
+            "qAr": "ما الفرق بين Cofactor و Coenzyme؟",
+            "qEn": "What is the difference between a cofactor and a coenzyme?",
+            "aAr": "Cofactor هو أيون غير عضوي (مثل Fe²⁺, Mg²⁺, Zn²⁺)، بينما Coenzyme هو مركب عضوي معقد يساعد الإنزيم على العمل.",
+            "aEn": "A cofactor is an inorganic ion (e.g., Fe²⁺, Mg²⁺, Zn²⁺), while a coenzyme is a complex organic molecule.",
+            "keys": [
+                  {
+                        "ar": "Cofactor = أيون غير عضوي (Fe²⁺, Mg²⁺)",
+                        "en": "Cofactor = inorganic ion"
+                  },
+                  {
+                        "ar": "Coenzyme = مركب عضوي",
+                        "en": "Coenzyme = organic compound"
+                  }
+            ]
+      },
+      {
+            "id": "E7-3",
+            "lec": 7,
+            "slide": "L7_S4",
+            "qAr": "اكتب معادلة تكوين الـ Holoenzyme.",
+            "qEn": "Write the equation for forming a holoenzyme.",
+            "aAr": "Apoenzyme (الجزء البروتيني فقط) + Coenzyme / Metal ion = Holoenzyme (الإنزيم الكامل النشط).",
+            "aEn": "Apoenzyme (protein part only) + Coenzyme / Metal ion = Holoenzyme (active enzyme).",
+            "keys": [
+                  {
+                        "ar": "Apoenzyme + Coenzyme = Holoenzyme",
+                        "en": "Apoenzyme + Coenzyme = Holoenzyme"
+                  }
+            ]
+      },
+      {
+            "id": "E8-1",
+            "lec": 8,
+            "slide": "L8_S17",
+            "qAr": "اذكر الفيتامينات الذائبة في الدهون والذائبة في الماء.",
+            "qEn": "List the fat-soluble and water-soluble vitamins.",
+            "aAr": "الذائبة في الدهون: A, D, E, K.\nالذائبة في الماء: فيتامينات B-complex وفيتامين C.",
+            "aEn": "Fat-soluble: A, D, E, K.\nWater-soluble: B-complex vitamins and Vitamin C.",
+            "keys": [
+                  {
+                        "ar": "في الدهون: A, D, E, K",
+                        "en": "Fat-soluble: A, D, E, K"
+                  },
+                  {
+                        "ar": "في الماء: B-complex + C",
+                        "en": "Water-soluble: B-complex + C"
+                  }
+            ]
+      },
+      {
+            "id": "E8-2",
+            "lec": 8,
+            "slide": "L8_S8",
+            "qAr": "ما المرض الناتج عن نقص فيتامين B1 و B3 و C؟",
+            "qEn": "Name the deficiency disease for vitamins B1, B3, and C.",
+            "aAr": "• نقص B1 (Thiamine): مرض Beriberi.\n• نقص B3 (Niacin): مرض Pellagra.\n• نقص C: مرض Scurvy (الإسقربوط).",
+            "aEn": "• B1 deficiency: Beriberi.\n• B3 deficiency: Pellagra.\n• Vitamin C deficiency: Scurvy.",
+            "keys": [
+                  {
+                        "ar": "B1 → Beriberi",
+                        "en": "B1 → Beriberi"
+                  },
+                  {
+                        "ar": "B3 → Pellagra",
+                        "en": "B3 → Pellagra"
+                  },
+                  {
+                        "ar": "C → Scurvy",
+                        "en": "C → Scurvy"
+                  }
+            ]
+      },
+      {
+            "id": "E8-3",
+            "lec": 8,
+            "slide": "L8_S22",
+            "qAr": "ما الوظيفة الأساسية لفيتامين K ولماذا يُعطى لحديثي الولادة؟",
+            "qEn": "What is the main function of vitamin K?",
+            "aAr": "ضروري لتنشيط عوامل التجلط (II, VII, IX, X) في الكبد ومنع النزيف، لذلك يُعطى لحديثي الولادة عند الولادة.",
+            "aEn": "Activates clotting factors (II, VII, IX, X) to prevent bleeding; given to newborns at birth.",
+            "keys": [
+                  {
+                        "ar": "تجلط الدم (عوامل II, VII, IX, X)",
+                        "en": "Blood clotting (factors II, VII, IX, X)"
+                  },
+                  {
+                        "ar": "يمنع النزيف عند حديثي الولادة",
+                        "en": "Prevents newborn bleeding"
+                  }
+            ]
+      },
+      {
+            "id": "E9-1",
+            "lec": 9,
+            "slide": "L9_S2",
+            "qAr": "اذكر مثالين على المعادن الكبرى (Major) ومثالين على العناصر النادرة (Trace).",
+            "qEn": "Give two examples of major minerals and two trace elements.",
+            "aAr": "المعادن الكبرى (Major): الكالسيوم (Ca)، الصوديوم (Na)، البوتاسيوم (K)، المغنيسيوم (Mg).\nالعناصر النادرة (Trace): الحديد (Fe)، الزنك (Zn)، اليود (I).",
+            "aEn": "Major: Calcium, Sodium, Potassium, Magnesium.\nTrace: Iron, Zinc, Iodine.",
+            "keys": [
+                  {
+                        "ar": "Major: مثل Ca, Na (أو K, Mg)",
+                        "en": "Major: e.g., Ca, Na"
+                  },
+                  {
+                        "ar": "Trace: مثل Fe, Zn (أو I)",
+                        "en": "Trace: e.g., Fe, Zn"
+                  }
+            ]
+      },
+      {
+            "id": "E9-2",
+            "lec": 9,
+            "slide": "L9_S3",
+            "qAr": "ما الوظيفة الرئيسية للحديد (Iron)؟",
+            "qEn": "What is the main function of iron?",
+            "aAr": "تكوين كريات الدم الحمراء (RBCs) ونقل الأكسجين إلى خلايا الجسم.",
+            "aEn": "Formation of red blood cells (RBCs) and oxygen transport.",
+            "keys": [
+                  {
+                        "ar": "تكوين كريات الدم الحمراء ونقل الأكسجين",
+                        "en": "RBC formation & O₂ transport"
+                  }
+            ]
+      },
+      {
+            "id": "E9-3",
+            "lec": 9,
+            "slide": "L9_S4",
+            "qAr": "ما وظيفة الكالسيوم (Calcium) ومصدره الغذائي الرئيسي؟",
+            "qEn": "What is the function and main food source of calcium?",
+            "aAr": "الوظيفة: بناء العظام والأسنان ودعم العضلات والأعصاب.\nالمصدر الرئيسي: منتجات الألبان والتوفو.",
+            "aEn": "Function: Bones, teeth, muscles, and nerves.\nSource: Dairy products and tofu.",
+            "keys": [
+                  {
+                        "ar": "بناء العظام والأسنان",
+                        "en": "Bones & teeth"
+                  },
+                  {
+                        "ar": "المصدر: الألبان",
+                        "en": "Source: Dairy"
+                  }
+            ]
+      },
+      {
+            "id": "E10-1",
+            "lec": 10,
+            "slide": "L10_S6",
+            "qAr": "كم نسبة إجمالي ماء الجسم (TBW) عند الرجال والنساء والرضّع؟",
+            "qEn": "What is the TBW percentage in men, women, and infants?",
+            "aAr": "• الرجال: ~60%\n• النساء: ~50%\n• الرضّع: 70–75%.",
+            "aEn": "• Men: ~60%\n• Women: ~50%\n• Infants: 70–75%.",
+            "keys": [
+                  {
+                        "ar": "الرجال ~60%",
+                        "en": "Men ~60%"
+                  },
+                  {
+                        "ar": "النساء ~50%",
+                        "en": "Women ~50%"
+                  },
+                  {
+                        "ar": "الرضّع 70–75%",
+                        "en": "Infants 70–75%"
+                  }
+            ]
+      },
+      {
+            "id": "E10-2",
+            "lec": 10,
+            "slide": "L10_S8",
+            "qAr": "ما الأيون الرئيسي داخل الخلية (ICF) وما الأيون الرئيسي خارجها (ECF)؟",
+            "qEn": "What are the main ions in ICF and ECF?",
+            "aAr": "• داخل الخلية (ICF): البوتاسيوم (K⁺).\n• خارج الخلية (ECF): الصوديوم (Na⁺) والكلور (Cl⁻).",
+            "aEn": "• ICF: Potassium (K⁺).\n• ECF: Sodium (Na⁺) and Chloride (Cl⁻).",
+            "keys": [
+                  {
+                        "ar": "ICF → البوتاسيوم K⁺",
+                        "en": "ICF → K⁺"
+                  },
+                  {
+                        "ar": "ECF → الصوديوم Na⁺",
+                        "en": "ECF → Na⁺"
+                  }
+            ]
+      },
+      {
+            "id": "E10-3",
+            "lec": 10,
+            "slide": "L10_S9",
+            "qAr": "اذكر الأقسام الثلاثة للسائل خارج الخلية (ECF).",
+            "qEn": "Name the three compartments of extracellular fluid (ECF).",
+            "aAr": "1) السائل الخلالي (ISF) — ~75%\n2) البلازما (Plasma) — ~20%\n3) السوائل عبر الخلوية (Transcellular) — ~5%.",
+            "aEn": "1) Interstitial fluid (ISF) — ~75%\n2) Plasma — ~20%\n3) Transcellular fluid — ~5%.",
+            "keys": [
+                  {
+                        "ar": "السائل الخلالي (ISF)",
+                        "en": "ISF"
+                  },
+                  {
+                        "ar": "البلازما (Plasma)",
+                        "en": "Plasma"
+                  },
+                  {
+                        "ar": "عبر الخلوية (Transcellular)",
+                        "en": "Transcellular"
+                  }
+            ]
+      },
+      {
+            "id": "E11-1",
+            "lec": 11,
+            "slide": "L11_S3",
+            "qAr": "ما وظيفة حمض المعدة (HCl)؟",
+            "qEn": "What is the function of gastric HCl?",
+            "aAr": "يخفض الـ pH (1.5–3.5)، يقتل الميكروبات، وينشّط إنزيم Pepsinogen إلى Pepsin لهضم البروتين.",
+            "aEn": "Lowers pH (1.5–3.5), kills microbes, and activates pepsinogen to pepsin.",
+            "keys": [
+                  {
+                        "ar": "قتل الميكروبات وتخفيض pH",
+                        "en": "Kills microbes & lowers pH"
+                  },
+                  {
+                        "ar": "تنشيط Pepsinogen إلى Pepsin",
+                        "en": "Activates pepsinogen"
+                  }
+            ]
+      },
+      {
+            "id": "E11-2",
+            "lec": 11,
+            "slide": "L11_S5",
+            "qAr": "أين تُنتج العصارة الصفراوية (Bile) وأين تُخزّن؟",
+            "qEn": "Where is bile produced and where is it stored?",
+            "aAr": "تُنتج في الكبد (Liver) وتُخزّن في المرارة (Gallbladder).",
+            "aEn": "Produced in the liver and stored in the gallbladder.",
+            "keys": [
+                  {
+                        "ar": "الإنتاج: الكبد",
+                        "en": "Produced: Liver"
+                  },
+                  {
+                        "ar": "التخزين: المرارة",
+                        "en": "Stored: Gallbladder"
+                  }
+            ]
+      },
+      {
+            "id": "E11-3",
+            "lec": 11,
+            "slide": "L11_S11",
+            "qAr": "ما وظيفة العامل الداخلي (Intrinsic factor) في المعدة؟",
+            "qEn": "What is the function of intrinsic factor?",
+            "aAr": "ضروري لامتصاص فيتامين B12 في الأمعاء.",
+            "aEn": "Essential for vitamin B12 absorption.",
+            "keys": [
+                  {
+                        "ar": "امتصاص فيتامين B12",
+                        "en": "Vitamin B12 absorption"
+                  }
+            ]
+      },
+      {
+            "id": "E12-1",
+            "lec": 12,
+            "slide": "L12_S3",
+            "qAr": "ما الفرق بين Catabolism (الهدم) و Anabolism (البناء)؟",
+            "qEn": "What is the difference between catabolism and anabolism?",
+            "aAr": "• الهدم (Catabolism): تكسير الجزيئات وإطلاق طاقة.\n• البناء (Anabolism): تصنيع جزيئات جديدة ويحتاج طاقة.",
+            "aEn": "• Catabolism: Breakdown of molecules, releases energy.\n• Anabolism: Synthesis of molecules, requires energy.",
+            "keys": [
+                  {
+                        "ar": "Catabolism = تكسير + يطلق طاقة",
+                        "en": "Catabolism = breakdown + releases energy"
+                  },
+                  {
+                        "ar": "Anabolism = بناء + يحتاج طاقة",
+                        "en": "Anabolism = synthesis + uses energy"
+                  }
+            ]
+      },
+      {
+            "id": "E12-2",
+            "lec": 12,
+            "slide": "L12_S12",
+            "qAr": "أين يحدث التحلل السكري (Glycolysis) وكم ينتج من ATP؟",
+            "qEn": "Where does glycolysis occur and how much ATP does it yield?",
+            "aAr": "يحدث في السيتوبلازم (Cytoplasm)، وينتج 8 ATP (2 ATP مباشرة + 2 NADH تعطي 6 ATP).",
+            "aEn": "Occurs in the cytoplasm; yields 8 ATP (2 direct ATP + 2 NADH = 6 ATP).",
+            "keys": [
+                  {
+                        "ar": "الموقع: السيتوبلازم",
+                        "en": "Site: Cytoplasm"
+                  },
+                  {
+                        "ar": "الناتج: 8 ATP",
+                        "en": "Yield: 8 ATP"
+                  }
+            ]
+      },
+      {
+            "id": "E12-3",
+            "lec": 12,
+            "slide": "L12_S18",
+            "qAr": "عرّف Gluconeogenesis باختصار.",
+            "qEn": "Briefly define gluconeogenesis.",
+            "aAr": "إنتاج الجلوكوز من مصادر غير كربوهيدراتية (مثل اللاكتات، الجلسرول، والأحماض الأمينية) ويحدث أساساً في الكبد.",
+            "aEn": "Synthesis of glucose from non-carbohydrate sources (lactate, glycerol, amino acids), mainly in the liver.",
+            "keys": [
+                  {
+                        "ar": "إنتاج جلوكوز من مصادر غير كربوهيدراتية",
+                        "en": "Glucose from non-carb sources"
+                  }
+            ]
+      },
+      {
+            "id": "E13-1",
+            "lec": 13,
+            "slide": "L13_S6",
+            "qAr": "ما أهمية الاستحلاب (Emulsification) في هضم الدهون؟",
+            "qEn": "Why is emulsification important in fat digestion?",
+            "aAr": "تحويل قطرات الدهن الكبيرة إلى صغيرة جداً مما يزيد مساحة السطح لعمل الإنزيمات الهاضمة بسهولة.",
+            "aEn": "Breaks large fat droplets into tiny ones, increasing surface area for digestive enzymes.",
+            "keys": [
+                  {
+                        "ar": "زيادة مساحة السطح لعمل الإنزيمات",
+                        "en": "Increases surface area for enzymes"
+                  }
+            ]
+      },
+      {
+            "id": "E13-2",
+            "lec": 13,
+            "slide": "L13_S12",
+            "qAr": "ما الفرق بين LDL و HDL؟",
+            "qEn": "What is the difference between LDL and HDL?",
+            "aAr": "• LDL (الكوليسترول الضار): ينقل الكوليسترول من الكبد إلى الأنسجة.\n• HDL (الكوليسترول الجيد): يزيل الكوليسترول من الدم ويعيده للكبد.",
+            "aEn": "• LDL (bad): Carries cholesterol from liver to tissues.\n• HDL (good): Removes cholesterol from blood back to liver.",
+            "keys": [
+                  {
+                        "ar": "LDL = ضار (للكبد ← الأنسجة)",
+                        "en": "LDL = bad (liver → tissues)"
+                  },
+                  {
+                        "ar": "HDL = جيد (الدم ← الكبد)",
+                        "en": "HDL = good (blood → liver)"
+                  }
+            ]
+      },
+      {
+            "id": "E13-3",
+            "lec": 13,
+            "slide": "L13_S21",
+            "qAr": "أين تتكون الأجسام الكيتونية (Ketogenesis) وما الهرمون المنظم لها؟",
+            "qEn": "Where does ketogenesis occur and which hormone regulates it?",
+            "aAr": "تتكون في ميتوكوندريا خلايا الكبد، وينظّمها هرمون الإنسولين (Insulin).",
+            "aEn": "Occurs in liver mitochondria; regulated mainly by insulin.",
+            "keys": [
+                  {
+                        "ar": "الموقع: ميتوكوندريا الكبد",
+                        "en": "Site: Liver mitochondria"
+                  },
+                  {
+                        "ar": "الهرمون: الإنسولين",
+                        "en": "Hormone: Insulin"
+                  }
+            ]
+      },
+      {
+            "id": "E14-1",
+            "lec": 14,
+            "slide": "L14_S3",
+            "qAr": "أين تحدث دورة كريبس وما الجزيء الذي يدخلها؟",
+            "qEn": "Where does the Krebs cycle occur and what molecule enters it?",
+            "aAr": "تحدث في الميتوكوندريا (بوجود الأكسجين)، ويدخلها جزيء Acetyl-CoA.",
+            "aEn": "Occurs in the mitochondria (aerobic); entered by Acetyl-CoA.",
+            "keys": [
+                  {
+                        "ar": "الموقع: الميتوكوندريا (هوائي)",
+                        "en": "Site: Mitochondria (aerobic)"
+                  },
+                  {
+                        "ar": "الجزيء الداخل: Acetyl-CoA",
+                        "en": "Entering molecule: Acetyl-CoA"
+                  }
+            ]
+      },
+      {
+            "id": "E14-2",
+            "lec": 14,
+            "slide": "L14_S6",
+            "qAr": "كم إجمالي الـ ATP الناتج من أكسدة جزيء جلوكوز واحد هوائياً؟",
+            "qEn": "What is the total ATP yield from complete aerobic oxidation of one glucose?",
+            "aAr": "38 ATP (التحلل السكري 8 + أكسدة البيروفات 6 + دورة كريبس 24).",
+            "aEn": "38 ATP (Glycolysis 8 + Pyruvate oxidation 6 + Krebs cycle 24).",
+            "keys": [
+                  {
+                        "ar": "38 ATP",
+                        "en": "38 ATP"
+                  }
+            ]
+      },
+      {
+            "id": "E14-3",
+            "lec": 14,
+            "slide": "L14_S8",
+            "qAr": "ما موقع ووظيفة سلسلة نقل الإلكترون (ETC)؟",
+            "qEn": "What is the site and main function of the ETC?",
+            "aAr": "الموقع: الغشاء الداخلي للميتوكوندريا.\nالوظيفة: إنتاج أغلبية الـ ATP للخلية باستخدام الأكسجين.",
+            "aEn": "Site: Inner mitochondrial membrane.\nFunction: Produces the majority of ATP using oxygen.",
+            "keys": [
+                  {
+                        "ar": "الغشاء الداخلي للميتوكوندريا",
+                        "en": "Inner mitochondrial membrane"
+                  },
+                  {
+                        "ar": "إنتاج أغلبية الـ ATP",
+                        "en": "Produces majority of ATP"
+                  }
+            ]
+      }
+];
+
     // =========================================================================
     // STATE MANAGEMENT
     // =========================================================================
@@ -1841,6 +2294,11 @@
       slideFilter: "all",
       glossaryFilter: "all",
       glossaryQuery: "",
+      essayFilter: "all",
+      essayQuery: "",
+      essayOpen: {},       // { [essayId]: boolean }
+      essayStatus: {},     // { [essayId]: 'mastered' | 'review' }
+      essayDrafts: {},     // { [essayId]: string }
       mastered: {},
       quiz: {
         active: false,
@@ -1873,6 +2331,8 @@
         if (typeof parsed.soundOn === "boolean") state.soundOn = parsed.soundOn;
         if (parsed.langChosen) state.langChosen = parsed.langChosen;
         if (parsed.mastered && typeof parsed.mastered === "object") state.mastered = parsed.mastered;
+        if (parsed.essayStatus && typeof parsed.essayStatus === "object") state.essayStatus = parsed.essayStatus;
+        if (parsed.essayDrafts && typeof parsed.essayDrafts === "object") state.essayDrafts = parsed.essayDrafts;
       } catch (e) {}
     }
 
@@ -1882,7 +2342,9 @@
           lang: state.lang,
           soundOn: state.soundOn,
           langChosen: state.langChosen,
-          mastered: state.mastered
+          mastered: state.mastered,
+          essayStatus: state.essayStatus,
+          essayDrafts: state.essayDrafts
         }));
       } catch (e) {}
     }
@@ -1988,6 +2450,7 @@
       study: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
       quiz: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
       slides: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
+      essay: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
       glossary: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`
     };
 
@@ -2039,6 +2502,7 @@
         home: state.lang === "en" ? "Home" : (state.lang === "ar" ? "الرئيسية" : "الرئيسية • Home"),
         study: state.lang === "en" ? "Units" : (state.lang === "ar" ? "الشرح" : "الشرح • Units"),
         quiz: state.lang === "en" ? "Quiz" : (state.lang === "ar" ? "الاختبار" : "الاختبار • Quiz"),
+        essay: state.lang === "en" ? "Essays" : (state.lang === "ar" ? "المقالي" : "المقالي • Essays"),
         slides: state.lang === "en" ? "Slides" : (state.lang === "ar" ? "السلايدات" : "الصور • Slides"),
         glossary: state.lang === "en" ? "Glossary" : (state.lang === "ar" ? "المصطلحات" : "المصطلحات • Terms"),
       };
@@ -2046,6 +2510,7 @@
         home: state.lang === "en" ? "Home" : "الرئيسية",
         study: state.lang === "en" ? "Units" : "الشرح",
         quiz: state.lang === "en" ? "Quiz" : "الاختبار",
+        essay: state.lang === "en" ? "Essays" : "مقالي",
         slides: state.lang === "en" ? "Slides" : "السلايدات",
         glossary: state.lang === "en" ? "Terms" : "المصطلحات",
       };
@@ -2337,6 +2802,9 @@
                 <button type="button" data-start-all="15" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-bold text-xs sm:text-sm border border-white/15 cursor-pointer transition min-h-[42px]">
                   ⏱ ${tPlain("تحدي 15 سؤال", "Quick 15 Qs")}
                 </button>
+                <button type="button" data-go-view="essay" class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-bold text-xs sm:text-sm border border-amber-400/35 cursor-pointer transition min-h-[42px]">
+                  ✍️ ${tPlain("الأسئلة المقالية (24)", "Essay Qs (24)")}
+                </button>
                 ${gs.wrongCount > 0 ? `
                   <button type="button" id="btn-review-wrong" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 font-bold text-xs sm:text-sm border border-rose-500/35 cursor-pointer transition min-h-[42px]">
                     🔁 ${tPlain(`أخطائي (${gs.wrongCount})`, `Mistakes (${gs.wrongCount})`)}
@@ -2373,7 +2841,7 @@
           </section>
 
           <!-- Compact Metric Strip -->
-          <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             <div class="bento-tile rounded-2xl px-4 py-3 flex items-center justify-between">
               <span class="text-xs text-slate-400">${tPlain("الوحدات", "Units")}</span>
               <span class="text-lg font-mono font-black text-teal-300">08</span>
@@ -2386,6 +2854,10 @@
               <span class="text-xs text-slate-400">${tPlain("السلايدات", "Slides")}</span>
               <span class="text-lg font-mono font-black text-violet-300">22</span>
             </div>
+            <button type="button" data-go-view="essay" class="bento-tile rounded-2xl px-4 py-3 flex items-center justify-between cursor-pointer text-start">
+              <span class="text-xs text-slate-400">${tPlain("أسئلة قصيرة", "Short Answer")}</span>
+              <span class="text-lg font-mono font-black text-amber-300">${ESSAYS.length}</span>
+            </button>
             <button type="button" data-go-view="glossary" class="bento-tile rounded-2xl px-4 py-3 flex items-center justify-between cursor-pointer text-start">
               <span class="text-xs text-slate-400">${tPlain("المصطلحات", "Glossary")}</span>
               <span class="text-lg font-mono font-black text-emerald-300">${GLOSSARY.length}</span>
@@ -2785,6 +3257,137 @@
       `;
     }
 
+
+    function renderEssays() {
+      const filters = ["all", 7, 8, 9, 10, 11, 12, 13, 14].map(f => {
+        const active = String(state.essayFilter) === String(f);
+        return `<button type="button" data-essay-filter="${f}" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer shrink-0 ${active ? "bg-amber-400 text-slate-950 border-amber-300 shadow" : "bg-slate-950/80 text-slate-300 border-white/10 hover:border-amber-400/40"}">${f === "all" ? tPlain(`الكل (${ESSAYS.length})`, `All (${ESSAYS.length})`) : `L${f}`}</button>`;
+      }).join("");
+
+      const q = (state.essayQuery || "").trim().toLowerCase();
+      const items = ESSAYS.filter(e => {
+        const matchLec = state.essayFilter === "all" || String(e.lec) === String(state.essayFilter);
+        if (!matchLec) return false;
+        if (!q) return true;
+        return e.qAr.toLowerCase().includes(q) || e.qEn.toLowerCase().includes(q) || e.aAr.toLowerCase().includes(q) || e.aEn.toLowerCase().includes(q);
+      });
+
+      const masteredCount = ESSAYS.filter(e => state.essayStatus[e.id] === "mastered").length;
+      const reviewCount = ESSAYS.filter(e => state.essayStatus[e.id] === "review").length;
+      const allOpen = items.length > 0 && items.every(e => state.essayOpen[e.id] !== false);
+
+      const cards = items.length ? items.map((e, idx) => {
+        const isOpen = state.essayOpen[e.id] !== false;
+        const status = state.essayStatus[e.id];
+        const draft = (state.essayDrafts[e.id] || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const statusBadge = status === "mastered"
+          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-bold">✓ ${tPlain("متقَن", "Mastered")}</span>`
+          : (status === "review"
+              ? `<span class="px-2 py-0.5 rounded-md bg-rose-400/15 border border-rose-400/35 text-rose-300 text-[10px] font-bold">↻ ${tPlain("للمراجعة", "Review")}</span>`
+              : "");
+        const formatAns = (txt) => txt.replace(/\n/g, "<br/>");
+
+        return `
+          <div class="surface rounded-2xl p-4 sm:p-5 border ${status === "mastered" ? "border-emerald-400/25" : (status === "review" ? "border-rose-400/25" : "border-white/10")} space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-[11px] font-bold">LEC ${e.lec} · #${e.id}</span>
+                ${statusBadge}
+              </div>
+              ${e.slide && SLIDES[e.slide] ? `
+                <button type="button" data-zoom-slide="${e.slide}" class="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-teal-400/15 border border-white/10 hover:border-teal-400/35 text-[11px] font-bold text-teal-200 cursor-pointer transition">
+                  🖼️ ${tPlain(`سلايد ${SLIDES[e.slide].slide}`, `Slide ${SLIDES[e.slide].slide}`)}
+                </button>
+              ` : ""}
+            </div>
+
+            <h3 class="text-sm sm:text-base font-extrabold text-white leading-relaxed">
+              ${t(e.qAr, e.qEn)}
+            </h3>
+
+            <div>
+              <textarea data-essay-draft="${e.id}" rows="2"
+                placeholder="${tPlain("اكتب إجابتك هنا للتدرّب قبل كشف الإجابة النموذجية (اختياري)...", "Type your practice answer here before revealing the model answer (optional)...")}"
+                class="w-full rounded-xl bg-slate-950/75 border border-white/10 focus:border-amber-400/60 focus:outline-none text-xs sm:text-sm text-slate-100 placeholder-slate-500 p-3 leading-relaxed resize-y">${draft}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-toggle-essay="${e.id}" class="px-4 py-2 rounded-xl ${isOpen ? "bg-amber-400 text-slate-950" : "bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/35"} text-xs font-extrabold cursor-pointer transition min-h-[38px]">
+                ${isOpen ? `▲ ${tPlain("إخفاء الإجابة النموذجية", "Hide Model Answer")}` : `▼ ${tPlain("عرض الإجابة النموذجية", "Show Model Answer")}`}
+              </button>
+              <button type="button" data-essay-status="${e.id}" data-val="mastered" class="px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer transition min-h-[38px] ${status === "mastered" ? "bg-emerald-500 text-slate-950 border-emerald-400" : "bg-white/[0.04] hover:bg-emerald-500/15 text-emerald-300 border-white/10"}">
+                ✓ ${tPlain("أتقنتها", "Mastered")}
+              </button>
+              <button type="button" data-essay-status="${e.id}" data-val="review" class="px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer transition min-h-[38px] ${status === "review" ? "bg-rose-500 text-white border-rose-400" : "bg-white/[0.04] hover:bg-rose-500/15 text-rose-300 border-white/10"}">
+                ↻ ${tPlain("مراجعة", "Review")}
+              </button>
+            </div>
+
+            ${isOpen ? `
+              <div class="rounded-2xl p-4 bg-gradient-to-br from-emerald-500/10 via-slate-950/90 to-teal-500/5 border border-emerald-400/35 space-y-3 animate-fadeUp">
+                <div class="space-y-0.5">
+                  <div class="text-xs sm:text-sm font-black text-emerald-300">🎯 ${tPlain("عناصر الإجابة المطلوبة (اكتبها كلها معاً):", "Required Answer Elements (include all):")}</div>
+                  <div class="text-[11px] text-amber-200/90 font-semibold">${tPlain("ليست خيارات — جميع النقاط التالية صحيحة ومطلوبة معاً للحصول على الدرجة الكاملة.", "Not multiple choice — include all points together for full credit.")}</div>
+                </div>
+                <ul class="space-y-2">
+                  ${e.keys.map(k => `
+                    <li class="flex items-start gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-400/10 border border-emerald-400/25 text-xs sm:text-sm font-bold text-white leading-relaxed">
+                      <span class="shrink-0 w-5 h-5 rounded-md bg-emerald-400 text-slate-950 text-[11px] font-black flex items-center justify-center mt-0.5">✓</span>
+                      <span>${tPlain(k.ar, k.en)}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+                <details class="group pt-1">
+                  <summary class="cursor-pointer select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-bold text-slate-300 hover:text-white transition list-none">
+                    <span>📖 ${tPlain("عرض الشرح التفصيلي الكامل", "Show Full Detailed Explanation")}</span>
+                  </summary>
+                  <div class="mt-2.5 p-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    ${t(formatAns(e.aAr), formatAns(e.aEn))}
+                  </div>
+                </details>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("") : `
+        <div class="surface rounded-2xl p-8 text-center text-sm text-slate-400">
+          ${tPlain("لا توجد أسئلة مطابقة للبحث.", "No matching short-answer questions found.")}
+        </div>
+      `;
+
+      return `
+        <div class="space-y-5 animate-fadeUp">
+          <div class="surface rounded-3xl p-5 sm:p-6 border border-amber-400/20">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-black text-white">✍️ ${tPlain("الأسئلة القصيرة — من محاضرة 7 إلى 14", "Short Answer Questions (Lectures 7–14)")}</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">${tPlain("24 سؤالاً مباشراً وسهل الحفظ من ملفات المحاضرات (3 أسئلة لكل محاضرة).", "24 direct, easy-to-memorize short-answer questions from the lecture PDFs (3 per lecture).")}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 self-start">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-400/12 border border-emerald-400/30 text-emerald-300 font-mono text-[11px] font-bold">✓ ${masteredCount}/${ESSAYS.length}</span>
+                ${reviewCount > 0 ? `<span class="px-2.5 py-1 rounded-full bg-rose-400/12 border border-rose-400/30 text-rose-300 font-mono text-[11px] font-bold">↻ ${reviewCount}</span>` : ""}
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 mb-4">
+              <input id="essay-search" type="search" value="${(state.essayQuery || "").replace(/"/g, "&quot;")}"
+                placeholder="${tPlain("ابحث في الأسئلة القصيرة...", "Search short-answer questions...")}"
+                class="flex-1 rounded-xl bg-slate-950/90 border border-white/15 text-white placeholder-slate-500 text-sm px-4 py-2.5 focus:outline-none focus:border-amber-400" />
+              <button type="button" id="btn-toggle-all-essays" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-amber-400/20 border border-white/15 hover:border-amber-400/40 text-xs font-bold text-amber-200 cursor-pointer whitespace-nowrap transition">
+                ${allOpen ? tPlain("إخفاء كل الإجابات", "Hide All") : tPlain("عرض كل الإجابات", "Reveal All")}
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">${filters}</div>
+          </div>
+
+          <div class="space-y-4">
+            ${cards}
+          </div>
+        </div>
+      `;
+    }
+
     function renderSlides() {
       const filters = ["all", 7, 8, 9, 10, 11, 12, 13, 14].map(f => {
         const active = String(state.slideFilter) === String(f);
@@ -2911,6 +3514,7 @@
       else if (state.view === "study") root.innerHTML = renderStudy();
       else if (state.view === "slides") root.innerHTML = renderSlides();
       else if (state.view === "glossary") root.innerHTML = renderGlossary();
+      else if (state.view === "essay") root.innerHTML = renderEssays();
       else if (state.view === "quiz") {
         if (state.quiz.active) root.innerHTML = renderQuizActive();
         else if (state.quiz.finished) root.innerHTML = renderQuizResults();
@@ -3024,6 +3628,57 @@
         currentDuaIdx = (currentDuaIdx + 1) % DUAS.length;
         render();
       });
+      document.querySelectorAll("[data-essay-filter]").forEach(b => b.addEventListener("click", () => {
+        SFX.tap();
+        state.essayFilter = b.dataset.essayFilter;
+        render();
+      }));
+      document.querySelectorAll("[data-toggle-essay]").forEach(b => b.addEventListener("click", () => {
+        const id = b.dataset.toggleEssay;
+        state.essayOpen[id] = (state.essayOpen[id] === false);
+        if (state.essayOpen[id]) SFX.correct(); else SFX.tap();
+        render();
+      }));
+      document.querySelectorAll("[data-essay-status]").forEach(b => b.addEventListener("click", () => {
+        const id = b.dataset.essayStatus;
+        const val = b.dataset.val;
+        state.essayStatus[id] = (state.essayStatus[id] === val) ? null : val;
+        if (!state.essayStatus[id]) delete state.essayStatus[id];
+        if (val === "mastered" && state.essayStatus[id]) SFX.correct(); else SFX.tap();
+        saveState();
+        render();
+      }));
+      document.querySelectorAll("[data-essay-draft]").forEach(ta => {
+        ta.addEventListener("input", (e) => {
+          state.essayDrafts[ta.dataset.essayDraft] = e.target.value;
+          saveState();
+        });
+      });
+      const togAllEss = document.getElementById("btn-toggle-all-essays");
+      if (togAllEss) togAllEss.addEventListener("click", () => {
+        SFX.tap();
+        const q = (state.essayQuery || "").trim().toLowerCase();
+        const visible = ESSAYS.filter(e => {
+          const ml = state.essayFilter === "all" || String(e.lec) === String(state.essayFilter);
+          if (!ml) return false;
+          if (!q) return true;
+          return e.qAr.toLowerCase().includes(q) || e.qEn.toLowerCase().includes(q) || e.aAr.toLowerCase().includes(q) || e.aEn.toLowerCase().includes(q);
+        });
+        const allOpen = visible.length > 0 && visible.every(e => state.essayOpen[e.id] !== false);
+        visible.forEach(e => { state.essayOpen[e.id] = !allOpen; });
+        render();
+      });
+      const eSearch = document.getElementById("essay-search");
+      if (eSearch) {
+        eSearch.addEventListener("input", (e) => {
+          const val = e.target.value;
+          const pos = e.target.selectionStart;
+          state.essayQuery = val;
+          render();
+          const ni = document.getElementById("essay-search");
+          if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (err) {} }
+        });
+      }
       const newQuizBtn = document.getElementById("btn-new-quiz");
       if (newQuizBtn) newQuizBtn.addEventListener("click", () => {
         SFX.tap();
